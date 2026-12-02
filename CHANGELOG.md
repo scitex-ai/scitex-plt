@@ -7,6 +7,22 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.24.10] — 2026-12-03
+
+Re-release. `v0.24.9` was tagged but never reached PyPI: its release run was
+cancelled after 24 h without a runner. 0.24.7 and 0.24.8 were never tagged;
+their changes shipped first in this release. 0.24.10 therefore carries
+everything listed under 0.24.7–0.24.9 below, plus the following.
+
+### Changed
+- The release workflow no longer runs through the vendored Spartan-only
+  `.github/ci/*-in-sif.sh` scripts (removed). Tests run through the same org
+  `pytest-matrix` reusable as PR CI, on the tagged commit; build, PyPI trusted
+  publishing and the GitHub Release run on GitHub-hosted runners. A preflight
+  refuses a tag that is not on `main`, does not match `pyproject.toml`, or is
+  already on PyPI.
+- Subprocess coverage is now configured declaratively via coverage.py's `patch = ["subprocess"]` in `pyproject.toml`; `tests/conftest.py` no longer installs a `.pth` hook into site-packages or overwrites caller-owned `COVERAGE_PROCESS_START` / `COVERAGE_FILE`.
+
 ## [0.24.9]
 
 ### Fixed
