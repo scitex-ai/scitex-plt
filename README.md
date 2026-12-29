@@ -57,6 +57,39 @@ flowchart LR
     save --> yaml[("plot.yaml\n(recipe / params)")]
 ```
 
+## Quick Start
+
+Draw a figure from invented readings and find the saved image and the CSV of its plotted values.
+
+```bash
+pip install scitex-plt
+```
+
+Copy this into `example.py` and run `python example.py`.
+
+```python
+from pathlib import Path
+
+import scitex_plt as plt
+
+figure, axes = plt.subplots()
+axes.plot([1, 2, 3], [4, 7, 6], id="readings")
+plt.save(figure, "readings.png")
+
+for path in (Path("readings.png"), Path("readings_data/readings_y.csv")):
+    assert path.is_file()
+    print(path.as_posix())
+```
+
+It prints:
+
+```text
+readings.png
+readings_data/readings_y.csv
+```
+
+Tested with 0.24.10.
+
 ## 4 Interfaces
 
 `scitex-plt` exposes the same four-interface surface as the rest of the SciTeX
